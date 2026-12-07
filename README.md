@@ -1,19 +1,15 @@
 # MusicHub client
 
-The MusicHub web client, built with the [T3 Stack](https://create.t3.gg/):
-Next.js App Router, TypeScript, and Tailwind CSS.
-
-The backend lives in the separate `server` repository, so this project is
-scaffolded without the full-stack T3 pieces (tRPC, Prisma, auth). Those get
-chosen and connected when the real backend work starts; until then the client
-runs on its own against mock data.
+MusicHub's web client: Next.js App Router, TypeScript, and Tailwind CSS, from
+the [T3 Stack](https://create.t3.gg/). The backend is a separate repository, so
+this project currently runs on its own with mock data.
 
 ## Requirements
 
-- Node.js 22 or newer
+- Node.js 22+
 - pnpm 12
 
-## Getting started
+## Run the app
 
 ```bash
 pnpm install
@@ -22,20 +18,32 @@ pnpm dev
 
 Open <http://localhost:3000>.
 
-## Scripts
+To run the production build instead:
 
-| Script         | Description                          |
-| -------------- | ------------------------------------ |
-| `pnpm dev`     | Start the development server         |
-| `pnpm build`   | Create a production build            |
-| `pnpm start`   | Serve the production build           |
-| `pnpm test`    | Run the Playwright end-to-end tests  |
-| `pnpm lint`    | Lint the project                     |
-| `pnpm typecheck` | Type-check the project             |
-| `pnpm check`   | Run lint and type checking together  |
+```bash
+pnpm build
+pnpm start
+```
 
-The end-to-end tests live in `e2e/` and start their own server. Install the
-browser once with `pnpm exec playwright install chromium`.
+## Run the tests
+
+End-to-end tests use Playwright and start the app themselves.
+
+```bash
+pnpm exec playwright install chromium  # once per machine
+pnpm test
+```
+
+Set `CI=1` to run them against a production build (`pnpm build` first) with
+retries and single-worker execution, matching CI.
+
+## Checks
+
+```bash
+pnpm lint
+pnpm typecheck
+pnpm format:check
+```
 
 ## Docker
 
@@ -44,15 +52,10 @@ docker build -t musichub-client .
 docker run --rm -p 3000:3000 musichub-client
 ```
 
-## Project structure
+## Layout
 
 ```
-e2e/            Playwright end-to-end tests
-src/app/        Next.js App Router pages and layouts
-src/styles/     Global Tailwind CSS
+e2e/        Playwright tests
+src/app/    Pages and layouts
+src/styles/ Global Tailwind CSS
 ```
-
-## Continuous integration
-
-`.github/workflows/ci.yml` runs lint, type checking, the production build, and
-the end-to-end tests on every pull request and on pushes to `master`/`main`.
